@@ -1,10 +1,11 @@
 'use client'
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 interface Artwork {
-title: string
-artist: string
-image: string
+  title: string
+  artist: string
+  image: string
 }
 
 const artworks: Artwork[] = [
@@ -35,7 +36,7 @@ ease: 'linear',
 {[...artworks, ...artworks].map((art, i) => (
 <div key={i} className="min-w-[280px] sm:min-w-[320px] md:min-w-[380px] lg:min-w-[420px]">
 <div className="mb-3 sm:mb-4">
-<img
+<Image
 src={art.image}
 alt={art.title}
 className="w-full h-[380px] sm:h-[440px] md:h-[500px] lg:h-[560px] object-cover border-2 border-black"
